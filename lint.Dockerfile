@@ -24,7 +24,7 @@ WORKDIR /work
 ENTRYPOINT ["/usr/local/bin/actionlint"]
 
 FROM golang-base AS build-golangci-lint
-ARG GOLANGCI_LINT_VERSION=v2.15.0
+ARG GOLANGCI_LINT_VERSION=v2.16.0
 ENV CGO_ENABLED=0 GOFLAGS=-trimpath
 RUN --mount=type=cache,id=go-build,target=/root/.cache/go-build \
     --mount=type=cache,id=go-mod,target=/go/pkg/mod \
@@ -54,7 +54,7 @@ FROM golang-tools AS modernize
 ENTRYPOINT ["/usr/local/bin/modernize"]
 
 FROM golang-base AS build-shfmt
-ARG SHFMT_VERSION=v3.14.1
+ARG SHFMT_VERSION=v3.15.0
 ENV CGO_ENABLED=0 GOFLAGS=-trimpath
 RUN --mount=type=cache,id=go-build,target=/root/.cache/go-build \
     --mount=type=cache,id=go-mod,target=/go/pkg/mod \
